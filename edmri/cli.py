@@ -1,4 +1,5 @@
 import argparse
+from logging import config
 import shutil
 from pathlib import Path
 
@@ -109,9 +110,14 @@ def optimise_cli():
 
     #set up the tadred arguments from the config
     tadred_args = utils.load_base_args()
-
+    
     tadred_args.network.num_units_score = config.training.network.num_units_score
     tadred_args.network.num_units_task = config.training.network.num_units_task
+
+    tadred_args.train_pytorch.optimizer_params.lr = config.training.optimiser.learning_rate
+    tadred_args.train_pytorch.dataloader_params.batch_size = config.training.optimiser.batch_size
+    tadred_args.tadred_train_eval.epochs = config.training.optimiser.num_epochs
+
     
     # Run optimisation
     optimise_experiment(
